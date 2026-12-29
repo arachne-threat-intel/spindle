@@ -53,6 +53,8 @@ GIT_ATTR_SOURCE=4b825dc642cb6eb9a060e54bf8d69288fbee4904 \
   gitleaks git . --log-opts="--diff-merges=remerge HEAD" --ignore-gitleaks-allow --redact=100 --verbose
 ```
 
+Use Git 2.43 or later. If a line is marked `ERR`, the scan didn't finish, even if it says "no leaks found".
+
 - **A real password or key:** replace it at the service it belongs to straight away. This repository is public, so
   treat it as already seen. Then report it by email as described above, not in an issue or pull request.
 - **The address of a real server or database** (a rule starting `address-`): take it out, and read it from a setting
@@ -61,6 +63,10 @@ GIT_ATTR_SOURCE=4b825dc642cb6eb9a060e54bf8d69288fbee4904 \
   Otherwise add its fingerprint from the output to `.gitleaksignore`, with a comment above it saying what it is. Leave
   out the commit ID at the start, because merging can change it: `docs/example.md:address-login-at-ip-address:12`, not
   `1a2b3c...:docs/example.md:address-login-at-ip-address:12`. If the line has moved since, list its current number too.
+  The scan then ignores anything the same rule finds on that line of that file, even a different value added later, so
+  check changes to that line yourself.
 
 The check keeps failing while the value is in the branch's commits. For a made-up value, listing the fingerprint clears
 it. For a real one, a maintainer decides how to clear it.
+
+The scan also misses text saved as UTF-16, binary files, and anything in a commit message or a pull request's text.

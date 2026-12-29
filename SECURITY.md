@@ -44,7 +44,9 @@ Thank you for helping us keep Spindle secure!
 
 Every pull request is checked by [Gitleaks](https://github.com/gitleaks/gitleaks) for passwords, keys, and the addresses
 of real servers and databases. It looks at every commit on the branch, including anything added and then removed. The
-log shows only a count. To see where they are, run version 8.30.0 on your own computer:
+log shows only a count. The check looks for a plain IP address only in scripts and settings files such as `.sh` and
+`.yml`, so check other files, including documents, Python and JSON, yourself. To see what it found, run version 8.30.0 on
+your own computer:
 
 ```bash
 GIT_ATTR_SOURCE=4b825dc642cb6eb9a060e54bf8d69288fbee4904 \

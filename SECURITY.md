@@ -69,4 +69,6 @@ Use Git 2.43 or later. If a line is marked `ERR`, the scan didn't finish, even i
 The check keeps failing while the value is in the branch's commits. For a made-up value, listing the fingerprint clears
 it. For a real one, a maintainer decides how to clear it.
 
-The scan also misses text saved as UTF-16, binary files, and anything in a commit message or a pull request's text.
+The scan also misses text saved as UTF-16, binary files, and anything in a commit message or a pull request's text. It
+skips some files completely, including SVG images, lock files such as `package-lock.json`, and jQuery and Bootstrap
+files, so check those yourself.
